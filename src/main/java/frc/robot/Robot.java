@@ -13,28 +13,28 @@ import frc.robot.Commands.DriveFieldRelative;
 
 
 public class Robot extends TimedRobot {
-  private Command m_autonomousCommand;
+    private Command m_autonomousCommand;
 
-  private RobotContainer m_robotContainer;     
+    private RobotContainer m_robotContainer;
 
-  @Override
-  public void robotInit() {
-    enableLiveWindowInTest(true);
-    m_robotContainer = new RobotContainer();
+    @Override
+    public void robotInit() {
+        enableLiveWindowInTest(true);
+        m_robotContainer = new RobotContainer();
 
-    //CameraServer.startAutomaticCapture();
+        //CameraServer.startAutomaticCapture();
 
-    //processor = new Processor();
-    
-    // Initialize here to retrieve the details regarding the gyroscope.
-    // Do not use to ensure that any changes to behavior of the subsystem are unobserved and do not
-    // impact the driving and autonomous of the robot.
+        //processor = new Processor();
+        
+        // Initialize here to retrieve the details regarding the gyroscope.
+        // Do not use to ensure that any changes to behavior of the subsystem are unobserved and do not
+        // impact the driving and autonomous of the robot.
 
   }
 
   @Override
   public void robotPeriodic() {
-    CommandScheduler.getInstance().run();
+      CommandScheduler.getInstance().run();
   }
 
   @Override
@@ -48,11 +48,11 @@ public class Robot extends TimedRobot {
 
   @Override
   public void autonomousInit() {
-    m_autonomousCommand = m_robotContainer.drivetrain.getAutonomousCommand();
+      m_autonomousCommand = m_robotContainer.drivetrain.getAutonomousCommand();
 
-    if (m_autonomousCommand != null) {
-      m_autonomousCommand.schedule();
-    }
+      if (m_autonomousCommand != null) {
+          m_autonomousCommand.schedule();
+      }
   }
 
   @Override
@@ -63,11 +63,11 @@ public class Robot extends TimedRobot {
 
   @Override
   public void teleopInit() {
-    if (m_autonomousCommand != null) {
-      m_autonomousCommand.cancel();
-    }
+      if (m_autonomousCommand != null) {
+          m_autonomousCommand.cancel();
+      }
 
-    (new DriveFieldRelative(m_robotContainer.drivetrain, m_robotContainer.DriveController)).schedule();
+      (new DriveFieldRelative(m_robotContainer.drivetrain, m_robotContainer.DriveController)).schedule();
   }
 
   @Override
@@ -78,12 +78,11 @@ public class Robot extends TimedRobot {
 
   @Override
   public void testInit() {
-    CommandScheduler.getInstance().cancelAll();
+      CommandScheduler.getInstance().cancelAll();
   }
 
   @Override
-  public void testPeriodic() {
-  }
+  public void testPeriodic() {}
 
   @Override
   public void testExit() {}
